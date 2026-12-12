@@ -1,0 +1,164 @@
+---
+title: "EJERCICIOS DE APLICACION DE LA REGLA DE LA CADENA  Y ELASTICIDAD DE LA DEMANDA DE LA EMPRESA CREACIONES JUVENILES"
+author: "GRUPO 3"
+format: html
+editor: visual
+fecha: Semana del 7 al 11 de diciembre
+bibliography: "bibliografia CR (1).bib"
+notice: |
+  @*  
+---
+
+### INTRODUCCION
+
+La derivada es una herramienta matemática que permite analizar cómo cambia una variable cuando otra se modifica. Dos de sus aplicaciones más importantes son la **regla de la cadena** y la **elasticidad de la demanda**, las cuales resultan útiles para estudiar situaciones reales dentro de una empresa. La regla de la cadena se utiliza para derivar funciones compuestas y ayuda a comprender cómo varían procesos como la producción o los ingresos cuando cambian factores internos de la organización. Por otra parte, la elasticidad de la demanda permite medir el grado de sensibilidad de los consumidores ante cambios en el precio de un producto.
+
+En **Creaciones Juveniles**, empresa dedicada a la confección y comercialización de prendas de trabajo y uniformes empresariales, estas herramientas pueden emplearse para analizar el comportamiento de la producción y de las ventas. Mediante la regla de la cadena es posible estudiar cómo aumentan los niveles de producción de uniformes conforme se incrementan las horas de trabajo, mientras que la elasticidad de la demanda permite determinar cómo reaccionan los clientes ante variaciones en el precio de productos como las gorras corporativas. Estos análisis proporcionan información valiosa para la planificación y la toma de decisiones dentro de la empresa.
+
+# **Ejercicio 1: Regla de la Cadena**
+
+La producción diaria de **camisas industriales** de Creaciones Juveniles está representada por la función:
+
+$$P(x)=(x^2+5)^4$$
+
+**donde:**
+
+- P(x) = producción de camisas industriales.
+
+- x= horas de trabajo.
+
+  ## Solución
+
+  Sea:
+
+  $$u=x^2+5$$
+
+  Entonces:
+
+  $$P=u^4$$
+
+  Aplicando la regla de la cadena:
+
+  $$P'(x)=4u^3\frac{du}{dx}$$
+
+  Derivamos $$u$$
+
+  $$\frac{du}{dx}=2x$$
+
+  Sustituyendo:
+
+  $$P'(x)=4(x^2+5)^3(2x)$$
+
+  $$P'(x)=8x(x^2+5)^3$$
+
+  ### Respuesta
+
+  $$\boxed{P'(x)=8x(x^2+5)^3}$$
+
+### Análisis
+
+La derivada representa la tasa de cambio de la producción de camisas industriales con respecto a las horas de trabajo. Esto significa que, a medida que aumentan las horas dedicadas a la confección de las camisas, la producción también aumenta. Esta información permite a Creaciones Juveniles planificar mejor el tiempo de trabajo de sus colaboradores y cumplir de manera eficiente con los pedidos de sus clientes.
+
+```{r}
+x <- seq(0,10,0.1)
+P <- (x^2+5)^4
+
+plot(x,P,
+     type="l",
+     col="brown",
+     lwd=2,
+     main="Producción de Camisas Industriales",
+     xlab="Horas de trabajo",
+     ylab="Producción")
+
+grid()
+```
+
+### Análisis de la gráfica
+
+La gráfica muestra que, cuando aumentan las horas de trabajo, también aumenta la producción de camisas industriales. Al inicio el crecimiento es más lento, pero conforme pasan más horas, la cantidad de camisas producidas aumenta con mayor rapidez.
+
+Esto permite observar que dedicar más tiempo a la confección ayuda a que la empresa produzca una mayor cantidad de prendas y pueda atender más pedidos de sus clientes. En general, la gráfica refleja una relación positiva entre las horas de trabajo y la producción de camisas industriales en Creaciones Juveniles.
+
+# **Ejercicio 2: Elasticidad de la Demanda**
+
+La demanda de **gorras corporativas** en Creaciones Juveniles está representada por la siguiente función:
+
+\
+$$P = 50 - 0.5q$$
+
+donde:
+
+- **P** = precio de venta de las gorras corporativas.
+
+- **q** = cantidad demandada.
+
+Calcular la elasticidad de la demanda cuando:
+
+$$q = 60$$
+
+## Solución
+
+Primero, derivamos la función de demanda:
+
+$$\frac{dP}{dq}=-0.5$$
+
+Ahora calculamos el precio cuando la cantidad demandada es de 60 unidades:
+
+$$P=50-0.5(60)$$
+
+$$P=50-30$$
+
+$$P=20$$
+
+Aplicamos la fórmula de la elasticidad punto:
+
+$$\eta=\frac{P}{q}\cdot\frac{1}{\frac{dP}{dq}}$$
+
+Sustituyendo los valores:
+
+$$\eta=\frac{20}{60}\cdot\frac{1}{-0.5}$$
+
+$$\eta=0.333(-2)$$
+
+$$\eta=-0.67$$
+
+Tomando el valor absoluto:
+
+$$|\eta|=0.67$$
+
+## Respuesta
+
+$$\boxed{\eta=0.67}$$
+
+## Interpretación
+
+Como el valor de la elasticidad es menor que 1:
+
+$$|\eta|<1$$
+
+la demanda es **inelástica**.
+
+Esto significa que los clientes de Creaciones Juveniles no modifican significativamente sus compras de gorras corporativas ante pequeños cambios en el precio. Aunque el precio aumente o disminuya moderadamente, la cantidad demandada variará en una proporción menor.
+
+```{r}
+q <- seq(0, 100, by = 1)
+P <- 50 - 0.5*q
+
+plot(q, P,
+     type = "l",
+     col = "violet",
+     lwd = 2,
+     main = "Demanda de Gorras Corporativas",
+     xlab = "Cantidad demandada",
+     ylab = "Precio")
+
+grid()
+
+points(60, 20, pch = 19, col = "orange", cex = 1.5)
+text(60, 20, "(60,20)", pos = 3)
+```
+
+## Análisis de la gráfica
+
+La gráfica muestra que existe una relación inversa entre el precio y la cantidad demandada de gorras corporativas. A medida que el precio disminuye, la cantidad demandada aumenta. Esto indica que los clientes están dispuestos a comprar más gorras cuando el producto tiene un precio más bajo. El punto `(60,20)` representa la situación analizada en el ejercicio, donde se determinó que la demanda es inelástica. Por lo tanto, pequeñas varianzas en el precio generan cambios relativamente pequeños en la cantidad demandada[@creacionesjuveniles]
